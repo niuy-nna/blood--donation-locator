@@ -1,5 +1,9 @@
 // Initial Data & Storage
 const STORAGE_KEY = "blood_locator_data_v3";
+const LOGIN_KEY = "blood_locator_admin_login";
+
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "1234";
 
 const defaultData = {
   centers: [
@@ -38,17 +42,40 @@ const defaultData = {
   ]
 };
 
+function cloneDefaults() {
+  return JSON.parse(JSON.stringify(defaultData));
+}
+
 function loadData() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (!saved) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));
-    return structuredClone(defaultData);
+    const initial = cloneDefaults();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+    return initial;
   }
   return JSON.parse(saved);
 }
 
 function saveData(data) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function isLoggedIn() {
+  return localStorage.getItem(LOGIN_KEY) === "true";
+}
+
+function updateLoginView() {
+  const loginBox = document.getElementById("loginBox");
+  const managementBox = document.getElementById("managementBox");
+  if (!loginBox || !managementBox) return;
+
+  if (isLoggedIn()) {
+    loginBox.style.display = "none";
+    managementBox.style.display = "block";
+  } else {
+    loginBox.style.display = "block";
+    managementBox.style.display = "none";
+  }
 }
 
 let state = loadData();
@@ -64,12 +91,35 @@ document.querySelectorAll(".nav-btn").forEach((btn) => {
   });
 });
 
+// Login & Logout
+document.getElementById("loginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const user = document.getElementById("loginUser").value.trim();
+  const pass = document.getElementById("loginPass").value;
+  const msg = document.getElementById("loginMsg");
+
+  if (user === ADMIN_USER && pass === ADMIN_PASS) {
+    localStorage.setItem(LOGIN_KEY, "true");
+    msg.textContent = "";
+    e.target.reset();
+    renderAll();
+  } else {
+    msg.textContent = "Wrong username or password.";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem(LOGIN_KEY);
+  renderAll();
+});
+
 // Render Functions
 function populateCityFilter() {
   const citySelect = document.getElementById("cityFilter");
   const currentVal = citySelect.value;
   const cities = [...new Set(state.centers.map((c) => c.city))].sort();
-  citySelect.innerHTML = `<option value="">All Cities</option>` +
+  citySelect.innerHTML =
+    `<option value="">All Cities</option>` +
     cities.map((city) => `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`).join("");
   citySelect.value = cities.includes(currentVal) ? currentVal : "";
 }
@@ -153,6 +203,9 @@ function renderRequests() {
 }
 
 function renderManageTab() {
+  updateLoginView();
+  if (!isLoggedIn()) return;
+
   const select = document.getElementById("requestCenterSelect");
   select.innerHTML = state.centers
     .map((c) => `<option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.city)})</option>`)
@@ -330,7 +383,7 @@ document.getElementById("resetFiltersBtn").addEventListener("click", () => {
 });
 
 document.getElementById("restoreDefaultsBtn").addEventListener("click", () => {
-  state = structuredClone(defaultData);
+  state = cloneDefaults();
   saveData(state);
   resetCenterForm();
   renderAll();
