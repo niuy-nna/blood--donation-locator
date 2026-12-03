@@ -83,7 +83,7 @@ function cloneDefaults() {
   return JSON.parse(JSON.stringify(defaultData));
 }
 
-function loadData() {
+/*function loadData() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (!saved) {
     const initial = cloneDefaults();
@@ -91,6 +91,11 @@ function loadData() {
     return initial;
   }
   return JSON.parse(saved);
+}*/
+function loadData() {
+  const initial = cloneDefaults();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+  return initial;
 }
 
 function saveData(data) {
