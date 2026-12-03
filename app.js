@@ -72,13 +72,29 @@ const defaultData = {
   }
 ],
   
-  requests: [
-    { id: 101, centerId: 1, bloodType: "O-", urgency: "Urgent", status: "Active", date: "2026-11-28" },
-    { id: 102, centerId: 2, bloodType: "A+", urgency: "Normal", status: "Active", date: "2026-11-29" },
-    { id: 103, centerId: 3, bloodType: "B-", urgency: "Urgent", status: "Active", date: "2026-11-30" }
-  ]
+ requests: [
+  { id: 101, centerId: 3, bloodType: "O+", urgency: "Normal", status: "Closed", date: "2026-12-01" },
+  { id: 102, centerId: 3, bloodType: "B-", urgency: "Urgent", status: "Active", date: "2026-12-01" },
+  { id: 103, centerId: 7, bloodType: "O-", urgency: "Normal", status: "Active", date: "2026-12-01" },
+  { id: 104, centerId: 1, bloodType: "A-", urgency: "Normal", status: "Closed", date: "2026-12-01" },
+  { id: 105, centerId: 7, bloodType: "A+", urgency: "Urgent", status: "Active", date: "2026-12-01" },
+  { id: 106, centerId: 6, bloodType: "AB-", urgency: "Normal", status: "Closed", date: "2026-12-01" },
+  { id: 107, centerId: 6, bloodType: "A-", urgency: "Urgent", status: "Active", date: "2026-12-01" },
+  { id: 108, centerId: 5, bloodType: "B+", urgency: "Urgent", status: "Active", date: "2026-12-01" },
+  { id: 109, centerId: 5, bloodType: "B+", urgency: "Urgent", status: "Active", date: "2026-12-01" },
+  { id: 110, centerId: 1, bloodType: "O+", urgency: "Urgent", status: "Active", date: "2026-12-01" },
+  { id: 111, centerId: 4, bloodType: "A-", urgency: "Normal", status: "Active", date: "2026-12-01" },
+  { id: 112, centerId: 2, bloodType: "B-", urgency: "Normal", status: "Active", date: "2026-12-01" },
+  { id: 113, centerId: 1, bloodType: "AB-", urgency: "Normal", status: "Active", date: "2026-12-01" },
+  { id: 114, centerId: 2, bloodType: "A+", urgency: "Urgent", status: "Active", date: "2026-12-01" },
+  { id: 115, centerId: 1, bloodType: "O-", urgency: "Normal", status: "Active", date: "2026-12-01" },
+  { id: 116, centerId: 2, bloodType: "B-", urgency: "Normal", status: "Active", date: "2026-12-01" },
+  { id: 117, centerId: 1, bloodType: "AB+", urgency: "Urgent", status: "Closed", date: "2026-12-01" },
+  { id: 118, centerId: 1, bloodType: "AB-", urgency: "Urgent", status: "Active", date: "2026-12-01" },
+  { id: 119, centerId: 1, bloodType: "A+", urgency: "Normal", status: "Active", date: "2026-11-29" },
+  { id: 120, centerId: 2, bloodType: "B-", urgency: "Urgent", status: "Closed", date: "2026-11-30" }
+],
 };
-
 function cloneDefaults() {
   return JSON.parse(JSON.stringify(defaultData));
 }
