@@ -9,10 +9,10 @@ const defaultData = {
   centers: [
     {
       id: 1,
-      name: "King Fahad Medical City Blood Bank",
+      name: "Blood Bank at King Saud Medical City Hospital",
       city: "Riyadh",
       address: "Sulaimaniyah, Makkah Al Mukarramah Rd",
-      phone: "0112889999",
+      phone: "+966 118371777",
       hours: "Sun - Thu: 8:00 AM - 8:00 PM",
       map: "https://maps.google.com/?q=King+Fahad+Medical+City+Riyadh"
     },
@@ -21,7 +21,7 @@ const defaultData = {
       name: "Huraymila General Hospital Blood Center",
       city: "Huraymila",
       address: "King Abdulaziz Rd, Huraymila",
-      phone: "0115261111",
+      phone: "+966 115261200",
       hours: "Sun - Thu: 8:00 AM - 4:00 PM",
       map: "https://maps.google.com/?q=Huraymila+General+Hospital"
     },
@@ -30,7 +30,7 @@ const defaultData = {
       name: "King Fahad Hospital Blood Bank",
       city: "Jeddah",
       address: "Al Andalus District, Jeddah",
-      phone: "0126606111",
+      phone: "+966 126606111",
       hours: "Sun - Thu: 8:00 AM - 8:00 PM",
       map: "https://maps.google.com/?q=King+Fahad+Hospital+Jeddah"
     }
