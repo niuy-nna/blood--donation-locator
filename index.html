@@ -177,17 +177,6 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
 
-    .filter-bar {
-  background: var(--card);
-  padding: 18px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr auto;
-  gap: 12px;
-  margin-bottom: 24px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-}
 
     @media (max-width: 768px) {
       .filter-bar {
@@ -488,7 +477,20 @@
         <select id="cityFilter">
           <option value="">All Cities</option>
         </select>
-       <select id="bloodFilter">
+      
+        <button class="btn btn-outline" id="resetFiltersBtn">Reset Search</button>
+      </div>
+      <div id="centersGrid" class="grid"></div>
+      <div class="notice">
+        <strong>Scope Note:</strong> This platform provides blood donation center locations, contact information, and published donation requests. It does not provide medical examinations, donor eligibility assessments, or official appointment booking.
+      </div>
+    </section>
+
+    <!-- Donation Requests Section -->
+    <section id="requests-tab" class="section">
+      <h2 style="margin-bottom: 14px;">Published Blood Donation Requests</h2>
+      <div class="filter-bar">
+        <select id="reqBloodFilter">
           <option value="">All Blood Types</option>
           <option value="O-">O-</option>
           <option value="O+">O+</option>
@@ -499,18 +501,8 @@
           <option value="AB-">AB-</option>
           <option value="AB+">AB+</option>
         </select>
-        <button class="btn btn-outline" id="resetFiltersBtn">Reset Search</button>
+        <button class="btn btn-outline" id="resetReqFiltersBtn">Reset Search</button>
       </div>
-      <div id="centersGrid" class="grid"></div>
-
-      <div class="notice">
-        <strong>Scope Note:</strong> This platform provides blood donation center locations, contact information, and published donation requests. It does not provide medical examinations, donor eligibility assessments, or official appointment booking.
-      </div>
-    </section>
-
-    <!-- Donation Requests Section -->
-    <section id="requests-tab" class="section">
-      <h2 style="margin-bottom: 14px;">Published Blood Donation Requests</h2>
       <div style="overflow-x: auto;">
         <table>
           <thead>
