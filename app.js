@@ -6,6 +6,7 @@ const ADMIN_USER = "admin";
 const ADMIN_PASS = "1234";
 
 const defaultData = {
+ version: 1,
  centers: [
   {
     id: 1,
@@ -98,7 +99,32 @@ const defaultData = {
 function cloneDefaults() {
   return JSON.parse(JSON.stringify(defaultData));
 }
+function loadData() {
+  const defaults = cloneDefaults();
+  const savedRaw = localStorage.getItem(STORAGE_KEY);
 
+  if (!savedRaw) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(defaults));
+    return defaults;
+  }
+
+  const saved = JSON.parse(savedRaw);
+  const currentVer = saved.version || 0;
+  const targetVer = defaults.version || 1;
+
+  if (currentVer < targetVer) {
+    const updated = {
+      ...saved,
+      version: targetVer,
+      centers: defaults.centers,
+      requests: defaults.requests
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    return updated;
+  }
+
+  return saved;
+}
 /*function loadData() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (!saved) {
@@ -107,12 +133,12 @@ function cloneDefaults() {
     return initial;
   }
   return JSON.parse(saved);
-}*/
+}
 function loadData() {
   const initial = cloneDefaults();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
   return initial;
-}
+}*/
 
 function saveData(data) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
