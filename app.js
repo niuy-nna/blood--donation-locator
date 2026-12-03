@@ -6,7 +6,7 @@ const ADMIN_USER = "admin";
 const ADMIN_PASS = "@1234";
 
 const defaultData = {
- version: 1,
+ version: 2,
  centers: [
   {
     id: 1,
