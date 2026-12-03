@@ -192,6 +192,10 @@ if (!/^[A-Za-z\u0600-\u06FF]+$/.test(user) || !/^(?=.*@)[0-9@]+$/.test(pass)) {
   e.target.reset();
   renderAll();
 });
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem(LOGIN_KEY);
+  renderAll();
+});
 // Render Functions
 function populateCityFilter() {
   const citySelect = document.getElementById("cityFilter");
