@@ -465,11 +465,26 @@ document.getElementById("addRequestForm").addEventListener("submit", (e) => {
 
 document.getElementById("searchInput").addEventListener("input", renderCenters);
 document.getElementById("cityFilter").addEventListener("change", renderCenters);
+document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("cityFilter").value = "";
+  renderCenters();
+});
+document.getElementById("searchInput").addEventListener("input", renderCenters);
+document.getElementById("cityFilter").addEventListener("change", renderCenters);
 
 document.getElementById("resetFiltersBtn").addEventListener("click", () => {
   document.getElementById("searchInput").value = "";
   document.getElementById("cityFilter").value = "";
   renderCenters();
+});
+
+document.getElementById("reqBloodFilter")?.addEventListener("change", renderRequests);
+document.getElementById("resetReqFiltersBtn")?.addEventListener("click", () => {
+  if (document.getElementById("reqBloodFilter")) {
+    document.getElementById("reqBloodFilter").value = "";
+  }
+  renderRequests();
 });
 
 document.getElementById("restoreDefaultsBtn").addEventListener("click", () => {
