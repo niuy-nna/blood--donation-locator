@@ -3,7 +3,7 @@ const STORAGE_KEY = "blood_locator_data_v3";
 const LOGIN_KEY = "blood_locator_admin_login";
 
 const ADMIN_USER = "admin";
-const ADMIN_PASS = "1234";
+const ADMIN_PASS = "@1234";
 
 const defaultData = {
  version: 1,
@@ -179,8 +179,13 @@ document.querySelectorAll(".nav-btn").forEach((btn) => {
 document.getElementById("loginForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const user = document.getElementById("loginUser").value.trim();
-  const pass = document.getElementById("loginPass").value;
+  const pass = document.getElementById("loginPass").value.trim();
   const msg = document.getElementById("loginMsg");
+
+if (!/^[A-Za-z\u0600-\u06FF]+$/.test(user) || !/^(?=.*@)[0-9@]+$/.test(pass)) {
+    msg.textContent = "Username: letters only. Password: numbers & @ only.";
+    return;
+  }
 
   if (user === ADMIN_USER && pass === ADMIN_PASS) {
     localStorage.setItem(LOGIN_KEY, "true");
