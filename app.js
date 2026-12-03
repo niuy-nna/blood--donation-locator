@@ -261,12 +261,19 @@ function renderCenters() {
 
 function renderRequests() {
   const tbody = document.getElementById("requestsTableBody");
-  if (!state.requests.length) {
-    tbody.innerHTML = `<tr><td colspan="6">No donation requests available.</td></tr>`;
+  const bloodFilterEl = document.getElementById("reqBloodFilter");
+  const selectedBlood = bloodFilterEl ? bloodFilterEl.value : "";
+
+  const filteredRequests = state.requests.filter((req) => {
+    return !selectedBlood || req.bloodType === selectedBlood;
+  });
+
+  if (!filteredRequests.length) {
+    tbody.innerHTML = `<tr><td colspan="6">No matching donation requests found.</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = state.requests
+  tbody.innerHTML = filteredRequests
     .map((req) => {
       const center = state.centers.find((c) => c.id === req.centerId);
       const badgeClass = req.status === "Closed" ? "badge-closed" : "badge-active";
