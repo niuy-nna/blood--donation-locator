@@ -181,27 +181,17 @@ document.getElementById("loginForm").addEventListener("submit", (e) => {
   const user = document.getElementById("loginUser").value.trim();
   const pass = document.getElementById("loginPass").value.trim();
   const msg = document.getElementById("loginMsg");
-
+ 
 if (!/^[A-Za-z\u0600-\u06FF]+$/.test(user) || !/^(?=.*@)[0-9@]+$/.test(pass)) {
     msg.textContent = "Username: letters only. Password: numbers & @ only.";
     return;
   }
 
-  if (user === ADMIN_USER && pass === ADMIN_PASS) {
-    localStorage.setItem(LOGIN_KEY, "true");
-    msg.textContent = "";
-    e.target.reset();
-    renderAll();
-  } else {
-    msg.textContent = "Wrong username or password.";
-  }
-});
-
-document.getElementById("logoutBtn").addEventListener("click", () => {
-  localStorage.removeItem(LOGIN_KEY);
+  localStorage.setItem(LOGIN_KEY, "true");
+  msg.textContent = "";
+  e.target.reset();
   renderAll();
 });
-
 // Render Functions
 function populateCityFilter() {
   const citySelect = document.getElementById("cityFilter");
