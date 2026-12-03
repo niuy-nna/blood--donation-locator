@@ -81,7 +81,7 @@ const defaultData = {
   { id: 105, centerId: 7, bloodType: "A+", urgency: "Urgent", status: "Active", date: "2026-12-01" },
   { id: 106, centerId: 6, bloodType: "AB-", urgency: "Normal", status: "Closed", date: "2026-12-01" },
   { id: 107, centerId: 6, bloodType: "A-", urgency: "Urgent", status: "Active", date: "2026-12-01" },
-  { id: 108, centerId: 5, bloodType: "B+", urgency: "Urgent", status: "Active", date: "2026-12-01" },
+  { id: 108, centerId: 5, bloodType: "B+", urgency: "Urgent", status: "Closed", date: "2026-12-01" },
   { id: 109, centerId: 5, bloodType: "B+", urgency: "Urgent", status: "Active", date: "2026-12-01" },
   { id: 110, centerId: 1, bloodType: "O+", urgency: "Urgent", status: "Active", date: "2026-12-01" },
   { id: 111, centerId: 4, bloodType: "A-", urgency: "Normal", status: "Active", date: "2026-12-01" },
